@@ -1,5 +1,7 @@
 # Chief of Staff
 
+[![Handoff tests](https://github.com/TWS07-gif/chief-of-staff/actions/workflows/validate.yml/badge.svg?branch=main)](https://github.com/TWS07-gif/chief-of-staff/actions/workflows/validate.yml)
+
 **A deliberate AI-agent workflow.** Coordinate specialists when useful, preserve context in structured handoffs, and require evidence before accepting uncertain results.
 
 [Agent skill](SKILL.md) · [Example handoff](examples/handoff.json) · [Validator](validate_handoff.py) · [Tests](test_validate_handoff.py)
