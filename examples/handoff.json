@@ -1,0 +1,23 @@
+{
+  "task": "Illustrative documentation audit",
+  "owner": "research-specialist",
+  "status": "reviewed",
+  "summary": "A fictional team checked links in a sample report.",
+  "claims": [
+    {
+      "statement": "All three example references resolve in the demonstration.",
+      "evidence": [
+        "example-only: synthetic-test-log.txt"
+      ]
+    }
+  ],
+  "limitations": [
+    "This is fictional sample data, not a real audit or a result."
+  ],
+  "review": {
+    "reviewer": "independent-reviewer",
+    "decision": "accepted",
+    "reason": "The example illustrates a complete handoff shape only."
+  },
+  "next_action": "Replace synthetic statements with verified evidence for a real task."
+}
