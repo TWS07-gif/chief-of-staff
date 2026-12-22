@@ -29,7 +29,7 @@ Possible roles: engineering, research, product, sales and marketing. A low-risk 
 
 Maintain a concise project state with completed work, open decisions, file references, uncertainties and next action. Avoid concurrent overwrites: have workers supply scoped changes and the coordinator reconcile them. Optional memory adapters may cache state but must not replace authoritative files. Keep sensitive material out of shared handoffs.
 
-Each proposed result should include an evidence trace: claims, precise source references, limitations, reviewer decision, and owner for the next action. The included validator checks its structure, not the truth of the evidence.
+Each proposed result should include an evidence trace: claims, precise source references, limitations, reviewer decision, and owner for the next action. The included validator checks its structure, not the truth of the evidence. For a public GitHub PR, the optional github_evidence.py command records metadata tied to an exact head SHA. Check CI and independent review separately.
 
 ## Independent review
 
