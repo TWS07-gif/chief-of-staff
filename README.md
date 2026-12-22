@@ -43,10 +43,21 @@ python validate_handoff.py examples/handoff.json
 python -m unittest -v
 ```
 
-The included ten tests exercise valid and invalid structures. The test is reproducible, not a benchmark for AI performance.
+The tests exercise valid and invalid structures, reject ambiguous JSON, and verify the GitHub integration offline. The test is reproducible, not a benchmark for AI performance.
+
+## Capture real GitHub evidence
+
+For a public pull request, record the exact head and base commit, state and merge result without copying the PR description or any credentials:
+
+```bash
+python github_evidence.py TWS07-gif/chief-of-staff 1 > pr-evidence.json
+# For review of a known commit, provide --expected-head followed by its full SHA.
+```
+
+Link that evidence file from your handoff. The integration uses the [GitHub REST API](https://docs.github.com/en/rest/pulls/pulls#get-a-pull-request), no token or write permission. It refuses a changed head when you provide the expected SHA. This records metadata, not reviewer identity, code correctness or passing tests. Private repositories and rate-limited requests fail without producing an evidence record.
 
 ## What I learned
 
 A professional agent workflow needs explicit scope, handoffs, review and termination criteria. An elaborate hierarchy can make a simple task slower. The most important failure mode is accepting a plausible claim without checking it.
 
-This repository is a reusable **skill specification and local validation example**, not a deployed orchestration library. It deliberately avoids claims of productivity gains or reduced hallucination rates without a controlled comparison. That would be the next experiment: single agent versus coordinated review on identical tasks with a common quality rubric, time and usage budget.
+This repository is a reusable **skill specification and local validation example**, with a small read-only GitHub API integration, not a deployed orchestration library. It deliberately avoids claims of productivity gains or reduced hallucination rates without a controlled comparison. That would be the next experiment: single agent versus coordinated review on identical tasks with a common quality rubric, time and usage budget.

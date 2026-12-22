@@ -4,7 +4,7 @@ import json
 import unittest
 from pathlib import Path
 
-from validate_handoff import validate
+from validate_handoff import load_json, validate
 
 
 class HandoffTests(unittest.TestCase):
@@ -46,6 +46,22 @@ class HandoffTests(unittest.TestCase):
     def test_inconsistent_status(self):
         self.example["status"] = "blocked"
         self.assertTrue(validate(self.example))
+
+    def test_duplicate_json_keys(self):
+        with self.assertRaisesRegex(ValueError, "duplicate JSON key"):
+            load_json('{"status":"blocked","status":"reviewed"}')
+
+    def test_nested_duplicate_keys(self):
+        with self.assertRaisesRegex(ValueError, "duplicate JSON key"):
+            load_json('{"review":{"decision":"revise","decision":"accepted"}}')
+
+    def test_nonstandard_constant(self):
+        for token in ("NaN", "Infinity", "-Infinity"):
+            with self.subTest(token=token), self.assertRaises(ValueError):
+                load_json('{"value":' + token + '}')
+
+    def test_strict_valid_sample(self):
+        self.assertEqual(load_json(json.dumps(self.example)), self.example)
 
     def test_no_mutation(self):
         before = copy.deepcopy(self.example)
