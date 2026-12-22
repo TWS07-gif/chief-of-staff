@@ -52,13 +52,30 @@ def validate(data):
     return errors
 
 
+def load_json(text):
+    """Reject ambiguous JSON, including duplicated keys and nonstandard constants."""
+    def unique_pairs(pairs):
+        result = {}
+        for key, value in pairs:
+            if key in result:
+                raise ValueError(f"duplicate JSON key: {key}")
+            result[key] = value
+        return result
+
+    def reject_constant(value):
+        raise ValueError(f"nonstandard JSON constant: {value}")
+
+    return json.loads(text, object_pairs_hook=unique_pairs,
+                      parse_constant=reject_constant)
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("handoff", type=Path)
     args = parser.parse_args()
     try:
-        data = json.loads(args.handoff.read_text(encoding="utf-8"))
-    except (OSError, UnicodeError, json.JSONDecodeError) as exc:
+        data = load_json(args.handoff.read_text(encoding="utf-8"))
+    except (OSError, UnicodeError, ValueError) as exc:
         print(f"Invalid input: {exc}")
         return 1
     errors = validate(data)
