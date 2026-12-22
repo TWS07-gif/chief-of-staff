@@ -4,6 +4,25 @@ A small **agent orchestration skill specification** for Hermes Agent. It explore
 
 [Read the skill definition](SKILL.md)
 
+**Project type:** written agent workflow / design specification, not a standalone runtime.
+
+## Proposed workflow
+
+```mermaid
+flowchart TD
+  A[Request and constraints] --> B[Coordinator]
+  B --> C{Task risk and complexity}
+  C -->|Simple| D[Specialist]
+  C -->|Complex| E[Department lead]
+  E --> D
+  D --> F[Evidence and state update]
+  F --> G{Review}
+  G -->|Verified| H[Deliver result]
+  G -->|Needs correction| B
+```
+
+The diagram is the proposed workflow, not a record of a deployed system.
+
 ## What it proposes
 
 - Assign specialist work to department heads and analysts.
